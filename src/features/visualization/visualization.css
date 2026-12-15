@@ -1,0 +1,23 @@
+.atom-visualization {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #94a3b8;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.atom-canvas-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.atom-canvas-container canvas {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+}
+
+.atom-canvas-container p {
+    font-weight: bold;
+}

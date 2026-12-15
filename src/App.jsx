@@ -9,6 +9,7 @@ import Grid from './components/Grid'
 import {useElementFilters, SORT_OPTIONS, DEFAULT_SORT} from './hooks/useElementFilters'
 import CompareModal from './features/compare/CompareModal'
 import ElementQuiz from './features/quiz/ElementQuiz'
+import AtomVisualization from './features/visualization/AtomVisualization';
 
 export default function App() {
   // useState for track view, (null) state is no element selected 
@@ -96,6 +97,7 @@ export default function App() {
             <p>Boiling point: {currentElement.boil} k</p>
             <p>Category: {currentElement.category}</p>
             <p>Summary: {currentElement.summary}</p>
+            <AtomVisualization element={currentElement} />
             <FavouriteButton
               element={currentElement}
               isFavourite={isFavourite(currentElement.number)}
