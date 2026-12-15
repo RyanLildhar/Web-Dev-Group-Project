@@ -8,8 +8,9 @@ import useFavourites from './features/favourites/hooks/useFavourites'
 import Grid from './components/Grid'
 import {useElementFilters, SORT_OPTIONS, DEFAULT_SORT} from './hooks/useElementFilters'
 import CompareModal from './features/compare/CompareModal'
-import ElementQuiz from './features/quiz/ElementQuiz'
+import QuizPage from './features/quiz/QuizPage'
 import AtomVisualization from './features/visualization/AtomVisualization';
+import IsotopeInfo from './features/isotopes/IsotopeInfo';
 
 export default function App() {
   // useState for track view, (null) state is no element selected 
@@ -83,6 +84,13 @@ export default function App() {
         <nav>
           <a href="#" onClick={(e) => goTo(e, 'home')} aria-current={view === 'home' && !currentElement ? 'page' : undefined}>Home</a>
           <a href="#" onClick={(e) => goTo(e, 'favourites')} aria-current={view === 'favourites' && !currentElement ? 'page' : undefined}>Favourites ({favourites.length})</a>
+
+          <a
+              href="#"
+              onClick={(e) => goTo(e, 'quiz')}
+              aria-current={view === 'quiz' ? 'page' : undefined}>
+              Quiz
+            </a>
         </nav>
       </header>
 
@@ -97,19 +105,19 @@ export default function App() {
             <p>Boiling point: {currentElement.boil} k</p>
             <p>Category: {currentElement.category}</p>
             <p>Summary: {currentElement.summary}</p>
-            <AtomVisualization element={currentElement} />
+            <AtomVisualization element={currentElement}/>
+            <IsotopeInfo element={currentElement}/>
             <FavouriteButton
               element={currentElement}
               isFavourite={isFavourite(currentElement.number)}
               onToggle={toggleFavourite}
             />
-            <div className="detail-quiz-wrapper">
-              <ElementQuiz elementKey={currentElement.number}/>
-              </div>
             <a href="#" className='detail-back-link' onClick={(e) => { e.preventDefault(); setCurrentElement(null); }}>
               {view === 'favourites' ? 'Back to Favourites' : 'Return Home'}
             </a>
           </article>
+        ) : view === 'quiz' ? (
+            <QuizPage />
         ) : view === 'favourites' ? (
           <FavouritesPage
             elements={elements}
