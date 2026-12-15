@@ -8,7 +8,7 @@ import useFavourites from './features/favourites/hooks/useFavourites'
 import Grid from './components/Grid'
 import {useElementFilters, SORT_OPTIONS, DEFAULT_SORT} from './hooks/useElementFilters'
 import CompareModal from './features/compare/CompareModal'
-import QuizPage from './features/quiz/QuizPage'
+import QuizPage from './features/quiz/quizPage'
 import AtomVisualization from './features/visualization/AtomVisualization';
 import IsotopeInfo from './features/isotopes/IsotopeInfo';
 
