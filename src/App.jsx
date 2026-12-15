@@ -1,26 +1,23 @@
 // AI-assisted - see AI-USAGE.md #3
 import { useState, useEffect } from 'react'
-import { Link, NavLink, Routes, Route, useLocation } from 'react-router-dom'
+import { Link, NavLink, Routes, Route, useNavigate } from 'react-router-dom'
 import logo from './assets/atom-logo.png'
 import './styles/styles.css'
 import Card from './components/Card'
-import FavouriteButton from './features/favourites/components/FavouriteButton'
 import FavouritesPage from './features/favourites/FavouritesPage'
 import useFavourites from './features/favourites/hooks/useFavourites'
 import Grid from './components/Grid'
 import {useElementFilters, SORT_OPTIONS, DEFAULT_SORT} from './hooks/useElementFilters'
 import CompareModal from './features/compare/CompareModal'
-import ElementQuiz from './features/quiz/ElementQuiz'
+import ElementDetail from './features/detail/ElementDetail'
 
 export default function App() {
-  // useState for track view, (null) state is no element selected 
-  const [currentElement, setCurrentElement] = useState(null);
+  // opening an element changes the URL (/element/:number); the route renders the detail page
+  const navigate = useNavigate();
+  const openElement = (element) => navigate(`/element/${element.number}`);
   // useState for the element arrays from JSON
   const [elements, setElements] = useState([]);
   const { favourites, isFavourite, toggleFavourite } = useFavourites();
-  // the URL decides which page we are on (/ or /favourites)
-  const location = useLocation();
-  const onFavourites = location.pathname === '/favourites';
   // search state and filtering (hook)
   const {results: visibleElements, query, setQuery, options,
           reset, category, setCategory, phase, setPhase, period,
@@ -44,7 +41,7 @@ export default function App() {
 
   const handleElementClick = (element) => {
     if (!isCompareMode) {
-      setCurrentElement(element);
+      openElement(element);
       return;
     }
 
@@ -71,56 +68,43 @@ export default function App() {
   return (
     <div className={isCompareMode ? 'compare-mode-active' : undefined}>
       <header className="site-header">
-        <Link className="brand" to="/" onClick={() => setCurrentElement(null)}>
+        <Link className="brand" to="/">
           <img src={logo} alt="free atom clipart logo" />
           Interactive Periodic Table
         </Link>
         <nav>
-          <NavLink to="/" end onClick={() => setCurrentElement(null)}>Home</NavLink>
-          <NavLink to="/favourites" onClick={() => setCurrentElement(null)}>
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/favourites">
             Favourites ({favourites.length})
           </NavLink>
         </nav>
       </header>
 
       <main>
-        {/* detail page managed with useState (? conditional) */}
-        {currentElement ? (
-          <article className='detail-view'>
-            <h1>{currentElement.name}</h1>
-            <p>Atomic Number: {currentElement.number}</p>
-            <p>Atomic Mass: {currentElement.atomic_mass}</p>
-            <p>Melting point: {currentElement.melt} k</p>
-            <p>Boiling point: {currentElement.boil} k</p>
-            <p>Category: {currentElement.category}</p>
-            <p>Summary: {currentElement.summary}</p>
-            <FavouriteButton
-              element={currentElement}
-              isFavourite={isFavourite(currentElement.number)}
-              onToggle={toggleFavourite}
-            />
-            <div className="detail-quiz-wrapper">
-              <ElementQuiz elementKey={currentElement.number}/>
-            </div>
-            <a href="#" className='detail-back-link' onClick={(e) => { e.preventDefault(); setCurrentElement(null); }}>
-              {onFavourites ? 'Back to Favourites' : 'Return Home'}
-            </a>
-          </article>
-        ) : (
-          <Routes>
+        <Routes>
             <Route
               path="/favourites"
               element={
                 <FavouritesPage
                   elements={elements}
                   favourites={favourites}
-                  onSelect={setCurrentElement}
+                  onSelect={openElement}
                   onToggleFavourite={toggleFavourite}
                 />
               }
             />
             <Route
-              path="*"
+              path="/element/:number"
+              element={
+                <ElementDetail
+                  elements={elements}
+                  isFavourite={isFavourite}
+                  onToggleFavourite={toggleFavourite}
+                />
+              }
+            />
+            <Route
+              path="/"
               element={
                 <>
                   <h1 style={{ textAlign: 'center' }}>Elements of the Periodic Table</h1>
@@ -229,8 +213,16 @@ export default function App() {
                 </>
               }
             />
-          </Routes>
-        )}
+          <Route
+            path="*"
+            element={
+              <article className="detail-view">
+                <h1>Page not found</h1>
+                <Link className="detail-back-link" to="/">Return Home</Link>
+              </article>
+            }
+          />
+        </Routes>
       </main>
       {selectedForCompare.length === 2 && (
         <CompareModal
