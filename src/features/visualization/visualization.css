@@ -1,0 +1,84 @@
+.atom-visualization {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #94a3b8;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.atom-canvas-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.atom-canvas-container canvas {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+}
+
+.atom-canvas-container p {
+    font-weight: bold;
+}
+
+.atom-view-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.atom-view-controls button {
+    padding: 10px 20px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.atom-view-controls button[aria-pressed="true"] {
+    background-color: #2563eb;
+    color: white;
+}
+
+.atom-model model-viewer {
+    display: block;
+    width: 100%;
+    height: 380px;
+    margin: auto;
+}
+
+.atom-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.atom-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.particle-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.proton {
+    background-color: #ef4444;
+}
+
+.neutron {
+    background-color: #3b82f6;
+}
+
+.electron {
+    background-color: #22c55e;
+}
