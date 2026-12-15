@@ -62,3 +62,27 @@ Also drop a marker where the code lives: `// AI-assisted - see AI-USAGE.md #<n>`
   ```
 
 - **What it produced & what I changed:**  Produced CompareModal.test.jsx, I did not edit the file but I installed and added dev dependencies and configured the Vite config file
+
+
+### #3 - Search, Filter and Sort Unit Testing
+- **Date:** 2026-11-24
+- **Member:** Ryan Lildhar
+- **Tool / model:** Claude - sonnet 5.5 - medium
+- **Files:** `src/hooks/useElementFilter.js`
+- **Prompt (verbatim):**
+
+  ```
+  Write simple, focused tests using Vitest and React Testing Library 
+  in a Vite project for my search, filter and sort feature (src/hooks/useElementFilters.js).
+
+  What the feature should do:
+  - Search elements by name, symbol, or atomic number
+  - Filter by category, phase, and period
+  - Sort by a chosen property in ascending or descending order
+  - Reset all filters to their defaults
+
+  ```
+What it produced & what I changed:
+Produced `useElementFilters.test.js` with 24 tests covering search, 
+category/phase/period filters, sorting, and the `useElementFilters` hook. I kept it as-is, added it under `src/hooks/`, 
+and ran `npm test` to confirm all tests pass. No new packages or config were needed.
