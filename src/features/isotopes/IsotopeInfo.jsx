@@ -1,3 +1,4 @@
+// ai usage
 import isotopeData from './isotopeData.json';
 
 const formatAbundance = new Intl.NumberFormat('en-CA', {
