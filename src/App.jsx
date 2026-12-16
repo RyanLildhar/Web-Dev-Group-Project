@@ -22,9 +22,12 @@ export default function App() {
   // search state and filtering (hook)
   const {results: visibleElements, query, setQuery, options,
           reset, category, setCategory, phase, setPhase, period,
-          setPeriod, sortKey, setSortKey, sortDirection,setSortDirection,
+          setPeriod, sortKey, setSortKey, sortDirection,setSortDirection, isFiltering,
          }= useElementFilters(elements);
   const isSorted = sortKey !== DEFAULT_SORT || sortDirection !== 'asc';
+  const resultColumns = Math.max(
+      1,Math.ceil(Math.sqrt(visibleElements.length))
+  );
 
   // compare state
   const [isCompareMode, setIsCompareMode] = useState(false);
@@ -180,8 +183,12 @@ export default function App() {
                       )}
                     </div>
 
-                    {isSorted ? (
-                      <section className="grid">
+                    {(isSorted || isFiltering) ? (
+                        <section
+                            className={`grid ${isFiltering ? 'filtered-grid' : ''}`}
+                            style={{
+                                '--result-grid-width': `calc(${resultColumns * 130}px + ${resultColumns - 1}rem)`
+                            }}>
                         {visibleElements.map((element) => (
                           <Card
                             key={element.number}
